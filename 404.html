@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Locally</title>
+<script>
+// locallybd.com/<পথ> (ইউজারনেম, p/<পোস্ট>, svc/<সেবা>, dir/<ক্যাটাগরি>, friends…): GitHub Pages-এ ফাইল নেই, তাই মূল অ্যাপে /?r=<পথ> হিসেবে খোলে;
+// অ্যাপ খুলে পাতাটা দেখায় আর ঠিকানার ঘরে আবার পরিষ্কার পথ (locallybd.com/<পথ>) বসায়
+(function () {
+  var p = location.pathname.replace(/^\/+|\/+$/g, '');
+  var ok = p && p.length <= 90 && /^[@A-Za-z0-9_.\-\/%]+$/.test(p) && !/\.(html?|js|css|png|jpe?g|webp|svg|gif|ico|txt|xml|json|webmanifest|woff2?)$/i.test(p);
+  location.replace('/' + (ok ? '?r=' + encodeURIComponent(p) : '') + (location.hash || ''));
+})();
+</script></head><body></body></html>

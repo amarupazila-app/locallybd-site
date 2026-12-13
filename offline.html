@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ইন্টারনেট নেই · Locally</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#f3f4f6;color:#1c222b;text-align:center;padding:24px;box-sizing:border-box}
+  .box{max-width:340px} .ic{width:72px;height:72px;border-radius:50%;background:#dfe7f2;display:grid;place-items:center;margin:0 auto 16px}
+  h1{font-size:20px;margin:0 0 8px} p{color:#5b626b;line-height:1.6;margin:0 0 20px}
+  button{background:#2f74c9;color:#fff;border:0;border-radius:12px;padding:12px 28px;font:inherit;font-weight:700;font-size:16px}
+  @media (prefers-color-scheme: dark){body{background:#101318;color:#e6eaef}.ic{background:#1d232a}p{color:#9fa6b0}}
+</style></head>
+<body><div class="box">
+  <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2f74c9" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg></div>
+  <h1>ইন্টারনেট সংযোগ নেই</h1>
+  <p>অ্যাপটি প্রথমবার খুলতে ইন্টারনেট লাগে। ওয়াই-ফাই বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন। একবার খোলার পর ইন্টারনেট ছাড়াও আগের পোস্ট দেখা যাবে।</p>
+  <button id="retry">আবার চেষ্টা করুন</button>
+  <script>
+    // বিল্ডের সময় __LIVE_URL__ জায়গায় ওয়েবসাইটের ঠিকানা বসে (Android অ্যাপে লাইভ আপডেট চালু থাকলে)
+    var LIVE = '__LIVE_URL__';
+    // একবার খোলা হয়ে থাকলে অ্যাপ ফোনেই জমা থাকে: নেট না থাকলেও সাথে সাথে সেটা খোলা (বোতাম চাপার অপেক্ষা নয়)।
+    // সেটাও না খুললে (একেবারে প্রথমবার) আবার এই পাতায় ফেরে, তখন লেখা ও বোতাম দেখায় (বারবার ঘোরে না)।
+    var goApp = LIVE.indexOf('http') === 0, last = 0;
+    try { last = +sessionStorage.getItem('au_off_try') || 0; } catch (e) {}
+    if (goApp && Date.now() - last > 8000) {
+      try { sessionStorage.setItem('au_off_try', String(Date.now())); } catch (e) {}
+      document.querySelector('.box').style.visibility = 'hidden';
+      location.replace(LIVE);
+    } else {
+      // অ্যাপের সবুজ স্প্ল্যাশ সরানো (এই পাতা এলে আর অপেক্ষা নেই)
+      try { window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.SplashScreen && Capacitor.Plugins.SplashScreen.hide(); } catch (e) {}
+    }
+    document.getElementById('retry').onclick = function () { location.href = LIVE.indexOf('http') === 0 ? LIVE : './'; };
+    // সংযোগ ফিরলে নিজে থেকেই আবার খোলে
+    window.addEventListener('online', function () { setTimeout(function () { location.href = LIVE.indexOf('http') === 0 ? LIVE : './'; }, 600); });
+  </script>
+</div></body></html>
